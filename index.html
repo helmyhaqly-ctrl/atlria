@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLRIA COMMUNITY</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0d0f14;
+  color:white;
+}
+
+/* SEMUA PAGE */
+.page {
+  display:none;
+  padding:20px;
+  text-align:center;
+}
+
+.active {
+  display:block;
+}
+
+.card {
+  background:#151822;
+  margin:15px;
+  padding:20px;
+  border-radius:15px;
+}
+
+input {
+  width:90%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+  background:#1f2330;
+  color:white;
+}
+
+button {
+  padding:12px;
+  width:90%;
+  border:none;
+  border-radius:10px;
+  background:#5b8cff;
+  color:white;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.tabs {
+  display:flex;
+}
+
+.tabs button {
+  flex:1;
+  background:#1f2330;
+}
+
+.tab-active {
+  background:#5b8cff !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page active">
+  <h2>ATLRIA COMMUNITY</h2>
+
+  <div class="tabs">
+    <button onclick="showLogin()" id="btnLogin" class="tab-active">Login</button>
+    <button onclick="showRegister()" id="btnRegister">Register</button>
+  </div>
+
+  <div id="loginBox">
+    <input type="text" placeholder="Username" id="loginUser">
+    <input type="password" placeholder="Password" id="loginPass">
+    <button onclick="login()">Masuk →</button>
+  </div>
+
+  <div id="registerBox" style="display:none;">
+    <input type="text" placeholder="Username" id="regUser">
+    <input type="password" placeholder="Password" id="regPass">
+    <button onclick="register()">Daftar</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+  <h1>ATLRIA COMMUNITY</h1>
+
+  <div class="card">
+    <h2>Selamat Datang!</h2>
+    <p>Kamu sudah login</p>
+  </div>
+
+  <div class="card">
+    <button onclick="goOrder()">ORDER</button>
+  </div>
+</div>
+
+<!-- ORDER -->
+<div id="orderPage" class="page">
+  <h1>ORDER</h1>
+
+  <div class="card">
+    <h3>Beli VIP</h3>
+    <button onclick="wa('VIP')">Beli</button>
+  </div>
+
+  <div class="card">
+    <h3>Beli Title</h3>
+    <button onclick="wa('TITLE')">Beli</button>
+  </div>
+
+  <div class="card">
+    <h3>Slot Admin</h3>
+    <button onclick="wa('ADMIN')">Beli</button>
+  </div>
+</div>
+
+<script>
+
+// SWITCH TAB LOGIN
+function showLogin(){
+  document.getElementById("loginBox").style.display="block";
+  document.getElementById("registerBox").style.display="none";
+}
+
+function showRegister(){
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("registerBox").style.display="block";
+}
+
+// REGISTER
+function register(){
+  let user = regUser.value;
+  let pass = regPass.value;
+
+  localStorage.setItem("user", user);
+  localStorage.setItem("pass", pass);
+
+  alert("Register berhasil!");
+}
+
+// LOGIN
+function login(){
+  if(loginUser.value === localStorage.getItem("user") &&
+     loginPass.value === localStorage.getItem("pass")){
+    
+    showPage("homePage");
+
+  } else {
+    alert("Login gagal!");
+  }
+}
+
+// PINDAH PAGE
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+}
+
+// KE ORDER
+function goOrder(){
+  showPage("orderPage");
+}
+
+// WHATSAPP
+function wa(item){
+  let nomor = "628519857035";
+  let pesan = `Halo saya ingin beli ${item} di ATLRIA COMMUNITY`;
+  window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`);
+}
+
+</script>
+
+</body>
+</html>
